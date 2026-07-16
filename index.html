@@ -131,6 +131,9 @@ tbody tr:hover{background:#F7F7F6}
 .fl-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);margin-top:9px}
 .fl-chip .ava{width:18px;height:18px;font-size:8px}
 .k-more{text-align:center;font-size:12px;color:var(--ink-3);padding:6px 0 2px;cursor:pointer}
+.osum{font-size:12.5px;color:var(--ink-2);margin:-6px 0 16px;letter-spacing:.02em}
+.osum b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.kempty{font-size:12px;color:var(--ink-3);padding:14px 2px;text-align:center;border:1px dashed var(--hair-2);border-radius:10px}
 .k-more:hover{color:var(--ink)}
 
 /* recipes */
@@ -217,7 +220,7 @@ tbody tr:hover{background:#F7F7F6}
     <div class="nav-cap">Обзор</div>
     <button class="nav-item on" data-nav="pulse"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Пульс</button>
     <div class="nav-cap">Продажи</div>
-    <button class="nav-item" data-nav="orders"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>Заказы<span class="n-badge">6</span></button>
+    <button class="nav-item" data-nav="orders" id="nav-orders"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>Заказы<span class="n-badge">11</span></button>
     <button class="nav-item" data-nav="clients"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c2 .8 3 2.3 3.5 5.2"/></svg>Клиенты</button>
     <div class="nav-cap">Производство</div>
     <button class="nav-item" data-nav="recipes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c1.5 2.5 4.5 3 6.5 2-.3 2.3-2 4.5-4.5 5M12 3C10.5 5.5 7.5 6 5.5 5c.3 2.3 2 4.5 4.5 5M12 3v7m0 0c-3 1-4.5 4-4 8h8c.5-4-1-7-4-8z"/></svg>Рецепты</button>
@@ -306,30 +309,43 @@ tbody tr:hover{background:#F7F7F6}
   <!-- ================= ЗАКАЗЫ ================= -->
   <section class="page" id="pg-orders">
     <div class="filters">
-      <button class="chip on">Все каналы</button><button class="chip">Терминал</button><button class="chip">Сайт</button><button class="chip">Flowwow</button><button class="chip">Мессенджеры</button>
+      <button class="chip on" data-f="">Все каналы</button><button class="chip" data-f="terminal">Терминал</button><button class="chip" data-f="site">Сайт</button><button class="chip" data-f="flowwow">Flowwow</button><button class="chip" data-f="wa,tg">Мессенджеры</button>
       <span class="spacer"></span>
       <button class="chip">Сегодня + 7 дней</button>
     </div>
+    <div class="osum" id="osum"></div>
     <div class="kanban">
-      <div class="kcol"><h4>Новые<span class="cnt">3</span></h4>
-        <div class="ocard" onclick="openOrder('41982','Букет из пионов Сара Бернар','Сайт','p-green','завтра 12:00–14:00','6 940 ₽','не назначен')"><div class="no">№ 41982<span class="pill p-green">Сайт</span></div><div class="t">Букет из пионов Сара Бернар</div><div class="m"><span>завтра 12:00–14:00</span><span class="sum">6 940 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
-        <div class="ocard" onclick="openOrder('41985','Корзина «Хермоса» M','Flowwow','p-wine','завтра 10:00–12:00','4 990 ₽','не назначен')"><div class="no">№ 41985<span class="pill p-wine">Flowwow</span></div><div class="t">Корзина «Хермоса» M</div><div class="m"><span>завтра 10:00–12:00</span><span class="sum">4 990 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
-        <div class="ocard" onclick="openOrder('41987','Монобукет тюльпаны 25 шт','WhatsApp','p-gray','завтра 18:00–20:00','5 340 ₽','не назначен')"><div class="no">№ 41987<span class="pill p-gray">WhatsApp</span></div><div class="t">Монобукет тюльпаны 25 шт</div><div class="m"><span>завтра 18:00–20:00</span><span class="sum">5 340 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
+      <div class="kcol"><h4>Новые<span class="cnt">5</span></h4>
+        <div class="ocard" data-ch="site" data-sum="6940" onclick="openOrder('41982','Букет из пионов Сара Бернар','Сайт','p-green','завтра 12:00–14:00','6 940 ₽','не назначен')"><div class="no">№ 41982<span class="pill p-green">Сайт</span></div><div class="t">Букет из пионов Сара Бернар</div><div class="m"><span>завтра 12:00–14:00</span><span class="sum">6 940 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
+        <div class="ocard" data-ch="flowwow" data-sum="4990" onclick="openOrder('41985','Корзина «Хермоса» M','Flowwow','p-wine','завтра 10:00–12:00','4 990 ₽','не назначен')"><div class="no">№ 41985<span class="pill p-wine">Flowwow</span></div><div class="t">Корзина «Хермоса» M</div><div class="m"><span>завтра 10:00–12:00</span><span class="sum">4 990 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
+        <div class="ocard" data-ch="wa" data-sum="5340" onclick="openOrder('41987','Монобукет тюльпаны 25 шт','WhatsApp','p-gray','завтра 18:00–20:00','5 340 ₽','не назначен')"><div class="no">№ 41987<span class="pill p-gray">WhatsApp</span></div><div class="t">Монобукет тюльпаны 25 шт</div><div class="m"><span>завтра 18:00–20:00</span><span class="sum">5 340 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
+        <div class="ocard" data-ch="terminal" data-sum="4200" onclick="openOrder('41989','Композиция «Нежность»','Терминал','p-gray','завтра 15:00 · самовывоз','4 200 ₽','не назначен')"><div class="no">№ 41989<span class="pill p-gray">Терминал</span></div><div class="t">Композиция «Нежность» · предзаказ</div><div class="m"><span>завтра 15:00 · самовывоз</span><span class="sum">4 200 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
+        <div class="ocard" data-ch="flowwow" data-sum="3190" onclick="openOrder('41990','Букет из тюльпанов 15 шт','Flowwow','p-wine','пятница 09:00–11:00','3 190 ₽','не назначен')"><div class="no">№ 41990<span class="pill p-wine">Flowwow</span></div><div class="t">Букет из тюльпанов 15 шт</div><div class="m"><span>пятница 09:00–11:00</span><span class="sum">3 190 ₽</span></div><div class="fl-chip" style="color:var(--wine)">флорист не назначен</div></div>
+        <div class="kempty" style="display:none">нет заказов в этом канале</div>
       </div>
-      <div class="kcol"><h4>В сборке<span class="cnt">2</span></h4>
-        <div class="ocard" onclick="openOrder('41980','Букет из ранункулюсов 15 шт','Терминал','p-gray','сегодня 19:30','9 730 ₽','Манана Авидзба')"><div class="no">№ 41980<span class="pill p-gray">Терминал</span></div><div class="t">Букет из ранункулюсов 15 шт</div><div class="m"><span>сегодня 19:30</span><span class="sum">9 730 ₽</span></div><div class="fl-chip"><span class="ava">МА</span>Манана Авидзба</div></div>
-        <div class="ocard" onclick="openOrder('41978','Сборный «Летний полдень»','Сайт','p-green','сегодня 20:00','3 270 ₽','Ольга Яшина')"><div class="no">№ 41978<span class="pill p-green">Сайт</span></div><div class="t">Сборный «Летний полдень»</div><div class="m"><span>сегодня 20:00</span><span class="sum">3 270 ₽</span></div><div class="fl-chip"><span class="ava">ОЯ</span>Ольга Яшина</div></div>
+      <div class="kcol"><h4>В сборке<span class="cnt">3</span></h4>
+        <div class="ocard" data-ch="terminal" data-sum="9730" onclick="openOrder('41980','Букет из ранункулюсов 15 шт','Терминал','p-gray','сегодня 19:30','9 730 ₽','Манана Авидзба')"><div class="no">№ 41980<span class="pill p-gray">Терминал</span></div><div class="t">Букет из ранункулюсов 15 шт</div><div class="m"><span>сегодня 19:30</span><span class="sum">9 730 ₽</span></div><div class="fl-chip"><span class="ava">МА</span>Манана Авидзба</div></div>
+        <div class="ocard" data-ch="site" data-sum="3270" onclick="openOrder('41978','Сборный «Летний полдень»','Сайт','p-green','сегодня 20:00','3 270 ₽','Ольга Яшина')"><div class="no">№ 41978<span class="pill p-green">Сайт</span></div><div class="t">Сборный «Летний полдень»</div><div class="m"><span>сегодня 20:00</span><span class="sum">3 270 ₽</span></div><div class="fl-chip"><span class="ava">ОЯ</span>Ольга Яшина</div></div>
+        <div class="ocard" data-ch="flowwow" data-sum="2640" onclick="openOrder('41983','Монобукет хризантем','Flowwow','p-wine','сегодня 18:40','2 640 ₽','Юлия Лисова')"><div class="no">№ 41983<span class="pill p-wine">Flowwow</span></div><div class="t">Монобукет хризантем</div><div class="m"><span>сегодня 18:40</span><span class="sum">2 640 ₽</span></div><div class="fl-chip"><span class="ava">ЮЛ</span>Юлия Лисова</div></div>
+        <div class="kempty" style="display:none">нет заказов в этом канале</div>
       </div>
-      <div class="kcol"><h4>Доставка<span class="cnt">1</span></h4>
-        <div class="ocard" onclick="openOrder('41976','Букет белой кустовой розы L','Telegram','p-gray','курьер: Дмитрий · в пути','9 705 ₽','Юлия Валяева')"><div class="no">№ 41976<span class="pill p-gray">Telegram</span></div><div class="t">Букет белой кустовой розы L</div><div class="m"><span>курьер в пути · 25 мин</span><span class="sum">9 705 ₽</span></div><div class="fl-chip"><span class="ava">ЮВ</span>Юлия Валяева</div></div>
+      <div class="kcol"><h4>Доставка<span class="cnt">3</span></h4>
+        <div class="ocard" data-ch="tg" data-sum="9705" onclick="openOrder('41976','Букет белой кустовой розы L','Telegram','p-gray','курьер: Дмитрий · в пути','9 705 ₽','Юлия Валяева')"><div class="no">№ 41976<span class="pill p-gray">Telegram</span></div><div class="t">Букет белой кустовой розы L</div><div class="m"><span>курьер в пути · 25 мин</span><span class="sum">9 705 ₽</span></div><div class="fl-chip"><span class="ava">ЮВ</span>Юлия Валяева</div></div>
+        <div class="ocard" data-ch="site" data-sum="6120" onclick="openOrder('41979','Пионы Сара Бернар 9 шт','Сайт','p-green','курьер: Артём · 40 мин','6 120 ₽','Ольга Яшина')"><div class="no">№ 41979<span class="pill p-green">Сайт</span></div><div class="t">Пионы Сара Бернар 9 шт</div><div class="m"><span>курьер: Артём · 40 мин</span><span class="sum">6 120 ₽</span></div><div class="fl-chip"><span class="ava">ОЯ</span>Ольга Яшина</div></div>
+        <div class="ocard" data-ch="flowwow" data-sum="5480" onclick="openOrder('41977','Корзина «Летняя»','Flowwow','p-wine','курьер Flowwow · 15 мин','5 480 ₽','Манана Авидзба')"><div class="no">№ 41977<span class="pill p-wine">Flowwow</span></div><div class="t">Корзина «Летняя»</div><div class="m"><span>курьер Flowwow · 15 мин</span><span class="sum">5 480 ₽</span></div><div class="fl-chip"><span class="ava">МА</span>Манана Авидзба</div></div>
+        <div class="kempty" style="display:none">нет заказов в этом канале</div>
       </div>
-      <div class="kcol"><h4>Завершены сегодня<span class="cnt">38</span></h4>
-        <div class="ocard" onclick="openOrder('41975','Букет с витрины','Терминал','p-gray','выдан 16:42','3 040 ₽','Манана Авидзба')"><div class="no">№ 41975<span class="pill p-gray">Терминал</span></div><div class="t">Букет с витрины</div><div class="m"><span>выдан 16:42</span><span class="sum">3 040 ₽</span></div></div>
-        <div class="ocard" onclick="openOrder('41974','Композиция в коробке','Терминал','p-gray','выдан 15:58','3 370 ₽','Манана Авидзба')"><div class="no">№ 41974<span class="pill p-gray">Терминал</span></div><div class="t">Композиция в коробке</div><div class="m"><span>выдан 15:58</span><span class="sum">3 370 ₽</span></div></div>
-        <div class="k-more" onclick="toast('Полный список — в рабочей версии')">ещё 36 →</div>
+      <div class="kcol" data-extra="33"><h4>Завершены сегодня<span class="cnt">38</span></h4>
+        <div class="ocard" data-ch="terminal" data-sum="3040" onclick="openOrder('41975','Букет с витрины','Терминал','p-gray','выдан 16:42','3 040 ₽','Манана Авидзба')"><div class="no">№ 41975<span class="pill p-gray">Терминал</span></div><div class="t">Букет с витрины</div><div class="m"><span>выдан 16:42</span><span class="sum">3 040 ₽</span></div></div>
+        <div class="ocard" data-ch="terminal" data-sum="3370" onclick="openOrder('41974','Композиция в коробке','Терминал','p-gray','выдан 15:58','3 370 ₽','Манана Авидзба')"><div class="no">№ 41974<span class="pill p-gray">Терминал</span></div><div class="t">Композиция в коробке</div><div class="m"><span>выдан 15:58</span><span class="sum">3 370 ₽</span></div></div>
+        <div class="ocard" data-ch="site" data-sum="4380" onclick="openOrder('41973','Букет из лизиантусов','Сайт','p-green','выдан 14:12','4 380 ₽','Юлия Валяева')"><div class="no">№ 41973<span class="pill p-green">Сайт</span></div><div class="t">Букет из лизиантусов</div><div class="m"><span>выдан 14:12</span><span class="sum">4 380 ₽</span></div></div>
+        <div class="ocard" data-ch="flowwow" data-sum="7900" onclick="openOrder('41971','Букет невесты мини','Flowwow','p-wine','выдан 12:05','7 900 ₽','Ольга Яшина')"><div class="no">№ 41971<span class="pill p-wine">Flowwow</span></div><div class="t">Букет невесты мини</div><div class="m"><span>выдан 12:05</span><span class="sum">7 900 ₽</span></div></div>
+        <div class="ocard" data-ch="wa" data-sum="4150" onclick="openOrder('41969','Монобукет роз 11 шт','WhatsApp','p-gray','выдан 11:30','4 150 ₽','Асадбек Назаров')"><div class="no">№ 41969<span class="pill p-gray">WhatsApp</span></div><div class="t">Монобукет роз 11 шт</div><div class="m"><span>выдан 11:30</span><span class="sum">4 150 ₽</span></div></div>
+        <div class="kempty" style="display:none">нет заказов в этом канале</div>
+        <div class="k-more" onclick="toast('Полный список — в рабочей версии')">ещё 33 →</div>
       </div>
     </div>
-    <div class="note">Улучшения против Посифлоры: канбан по статусам вместо плоской таблицы · заказы видны сразу, без «применить фильтр» · заказ без флориста подсвечен · источник заказа на карточке.</div>
+    <div class="note">Улучшения против Посифлоры: канбан по статусам вместо плоской таблицы · заказы видны сразу, без «применить фильтр» · фильтр по каналам пересчитывает счётчики и суммы · заказ без флориста подсвечен.</div>
   </section>
 
   <!-- ================= СКЛАД ================= -->
@@ -525,7 +541,7 @@ tbody tr:hover{background:#F7F7F6}
 <div id="toast"></div>
 
 <script>
-const titles={pulse:['Пульс','все точки · 1–16 июля 2026'],orders:['Заказы','6 активных · канбан по статусам'],stock:['Склад','Автозаводская · 1 153 позиции'],recipes:['Рецепты','24 активных · 6 в архиве'],channels:['Каналы','6 интеграций · все онлайн'],clients:['Клиенты','4 982 в базе · 4 сегмента'],finance:['Финансы','P&L · июль 2026']};
+const titles={pulse:['Пульс','все точки · 1–16 июля 2026'],orders:['Заказы','11 активных · канбан по статусам'],stock:['Склад','Автозаводская · 1 153 позиции'],recipes:['Рецепты','24 активных · 6 в архиве'],channels:['Каналы','6 интеграций · все онлайн'],clients:['Клиенты','4 982 в базе · 4 сегмента'],finance:['Финансы','P&L · июль 2026']};
 function go(p){
   document.querySelectorAll('.nav-item[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===p));
   document.querySelectorAll('.page').forEach(s=>s.classList.remove('on'));
@@ -542,10 +558,37 @@ function toast(msg){
   t.innerHTML=msg.includes('<b>')?msg:'<b>Прототип</b> · '+msg;
   t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),2600);
 }
-document.querySelectorAll('.chip').forEach(c=>c.addEventListener('click',function(){
+document.querySelectorAll('.chip:not([data-f])').forEach(c=>c.addEventListener('click',function(){
   this.parentElement.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
   this.classList.add('on');toast('Фильтр «'+this.textContent+'» — в рабочей версии');
 }));
+const fmtR=n=>n.toLocaleString('ru-RU')+' ₽';
+const plOrd=n=>{const a=n%10,b=n%100;return n+' '+(b>=11&&b<=14?'заказов':a===1?'заказ':a>=2&&a<=4?'заказа':'заказов')};
+function applyChannel(f){
+  let cnt=0,sum=0;
+  document.querySelectorAll('#pg-orders .kcol').forEach(col=>{
+    let vis=0;
+    col.querySelectorAll('.ocard').forEach(c=>{
+      const ok=!f.length||f.includes(c.dataset.ch);
+      c.style.display=ok?'':'none';
+      if(ok){vis++;cnt++;sum+=+c.dataset.sum}
+    });
+    const hasExtra=col.dataset.extra&&(!f.length||f.includes('terminal'));
+    const extra=hasExtra?+col.dataset.extra:0;
+    col.querySelector('h4 .cnt').textContent=vis+extra;
+    const more=col.querySelector('.k-more');
+    if(more){more.style.display=extra?'':'none'}
+    const emp=col.querySelector('.kempty');
+    if(emp)emp.style.display=vis?'none':'';
+  });
+  document.getElementById('osum').innerHTML='Показано: <b>'+plOrd(cnt)+'</b> на <b>'+fmtR(sum)+'</b>'+(f.length?'':' · все каналы');
+}
+document.querySelectorAll('.chip[data-f]').forEach(c=>c.addEventListener('click',function(){
+  this.parentElement.querySelectorAll('.chip[data-f]').forEach(x=>x.classList.remove('on'));
+  this.classList.add('on');
+  applyChannel(this.dataset.f?this.dataset.f.split(','):[]);
+}));
+applyChannel([]);
 
 function openDrawer(title,html){
   document.getElementById('d-title').textContent=title;
