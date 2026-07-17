@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Рой — ERP для цветочного бизнеса · прототип</title>
+<title>Рой — цветочная учётная система · прототип</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,6 +15,7 @@
   --bronze:#9C7A3C; --bronze-soft:#F6F1E7;
   --green:#2E5240; --green-soft:#EDF1EC;
   --wine:#8E3B2F; --wine-soft:#F6ECE8;
+  --amber:#9C6B1E; --amber-soft:#F8F0E1;
   --blue:#3E5A74;
   --sans:'Onest',sans-serif; --serif:'Cormorant',serif;
 }
@@ -35,9 +36,10 @@ nav{flex:1;padding:2px 14px 12px}
 .nav-item svg{opacity:.55;flex:none;transition:opacity .15s}
 .nav-item:hover{color:var(--ink);background:rgba(0,0,0,.025)}
 .nav-item:hover svg{opacity:.9}
-.nav-item.on{color:var(--ink);font-weight:600;background:#fff;box-shadow:0 1px 3px rgba(27,26,21,.06)}
+.nav-item.on{color:var(--ink);font-weight:600;background:#fff;box-shadow:0 1px 3px rgba(26,26,24,.06)}
 .nav-item.on svg{opacity:1;color:var(--bronze)}
 .nav-item .n-badge{margin-left:auto;font-size:10.5px;font-weight:600;color:var(--wine);background:var(--wine-soft);border-radius:99px;padding:1px 7px}
+.nav-item .n-dot{margin-left:auto;width:7px;height:7px;border-radius:50%;background:var(--wine)}
 .side-foot{padding:16px 20px;border-top:1px solid var(--hair)}
 .store-pick{display:flex;align-items:center;gap:9px;cursor:pointer;font-size:12.5px;color:var(--ink)}
 .store-pick span{color:var(--ink-3);font-size:10.5px;display:block;margin-top:1px}
@@ -68,6 +70,28 @@ h1{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.01em;
 .page.on{display:block;animation:pin .35s ease}
 @keyframes pin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
 
+/* verdict hero */
+.vgrid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;margin-bottom:16px}
+.verdict{border-radius:14px;padding:22px 24px;border:1px solid var(--green);background:var(--green-soft);position:relative;overflow:hidden}
+.verdict .tag{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--green);font-weight:600;display:flex;align-items:center;gap:8px}
+.verdict .tag .led{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(46,82,64,.16)}
+.verdict .big{font-family:var(--serif);font-size:33px;font-weight:600;color:var(--green);margin-top:10px;line-height:1.05}
+.verdict .exp{font-size:13px;color:#3C4A40;margin-top:8px;line-height:1.55;max-width:92%}
+.verdict .exp b{font-weight:600}
+.vbar{margin-top:16px;height:34px;border-radius:8px;background:#fff;border:1px solid #D6E0D8;position:relative;overflow:hidden}
+.vbar .fill{position:absolute;left:0;top:0;bottom:0;background:#CDDFD3}
+.vbar .tbu{position:absolute;top:0;bottom:0;width:2px;background:var(--wine);z-index:2}
+.vbar .lbl{position:absolute;font-size:10px;letter-spacing:.02em;top:50%;transform:translateY(-50%)}
+.vbar .lbl.a{left:10px;color:var(--green);font-weight:600}
+.vbar .lbl.b{color:var(--wine);font-weight:600;padding-left:6px}
+.cover{background:var(--card);border:1px solid var(--hair);border-radius:14px;padding:20px 22px;display:flex;flex-direction:column}
+.cover .h{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);font-weight:500}
+.cover .pct{font-family:var(--serif);font-size:34px;font-weight:600;margin-top:8px;line-height:1;color:var(--amber)}
+.cover .ring{height:5px;border-radius:99px;background:var(--panel);margin-top:12px;overflow:hidden}
+.cover .ring i{display:block;height:100%;border-radius:99px;background:var(--amber)}
+.cover .note{font-size:11.5px;color:var(--ink-2);margin-top:12px;line-height:1.55;flex:1}
+.cover .note b{font-weight:600;color:var(--ink)}
+
 /* cards, kpi */
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--hair);border:1px solid var(--hair);border-radius:12px;overflow:hidden}
 .kpi{background:var(--card);padding:20px 22px;opacity:0;animation:pin .45s ease forwards}
@@ -89,15 +113,14 @@ h1{font-family:var(--serif);font-size:26px;font-weight:600;letter-spacing:.01em;
 .a-bronze{background:var(--bronze-soft);color:#6E5526}
 .a-green{background:var(--green-soft);color:var(--green)}
 
-/* chart */
-.spark{width:100%;height:150px;margin-top:12px}
-.chan-mini{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.chan-mini .row{display:flex;align-items:center;gap:10px;font-size:12.5px}
-.chan-mini .nm{width:74px;color:var(--ink-2)}
-.chan-mini .bar{flex:1;height:4px;border-radius:99px;background:var(--panel);overflow:hidden}
-.chan-mini .bar i{display:block;height:100%;border-radius:99px}
-.chan-mini .pc{width:80px;text-align:right;color:var(--ink);font-variant-numeric:tabular-nums;font-size:12px}
-.dot{width:7px;height:7px;border-radius:50%;flex:none}
+/* dozor */
+.dz{display:flex;align-items:flex-start;gap:12px;padding:12px 2px;border-bottom:1px solid #F2F2F0;font-size:13px;line-height:1.5}
+.dz:last-child{border:none}
+.dz .sev{width:9px;height:9px;border-radius:50%;flex:none;margin-top:5px}
+.s-red{background:var(--wine)}.s-amber{background:var(--amber)}.s-yellow{background:#C7A43C}
+.dz .tx b{font-weight:600}
+.dz .tx span{color:var(--ink-2)}
+.dz .tg{margin-left:auto;flex:none;font-size:10px;letter-spacing:.04em;color:var(--blue);background:#EDF1F5;border-radius:99px;padding:3px 9px;white-space:nowrap;align-self:center}
 
 /* tables */
 table{width:100%;border-collapse:collapse;font-size:13px}
@@ -111,6 +134,7 @@ tbody tr:hover{background:#F7F7F6}
 .p-green{background:var(--green-soft);color:var(--green)}
 .p-bronze{background:var(--bronze-soft);color:#6E5526}
 .p-wine{background:var(--wine-soft);color:var(--wine)}
+.p-amber{background:var(--amber-soft);color:var(--amber)}
 .p-gray{background:var(--panel);color:var(--ink-2)}
 
 /* kanban */
@@ -122,7 +146,7 @@ tbody tr:hover{background:#F7F7F6}
 .kcol h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:0 2px 12px;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);margin-bottom:12px;font-weight:600}
 .kcol h4 .cnt{margin-left:auto;color:var(--ink-3);font-weight:400;letter-spacing:0}
 .ocard{background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:14px;margin-bottom:10px;cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
-.ocard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(27,26,21,.07);border-color:var(--hair-2)}
+.ocard:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,26,24,.07);border-color:var(--hair-2)}
 .ocard .no{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:6px;letter-spacing:.03em}
 .ocard .no .pill{margin-left:auto}
 .ocard .t{font-size:13.5px;font-weight:500;margin:7px 0 4px;line-height:1.4}
@@ -131,18 +155,19 @@ tbody tr:hover{background:#F7F7F6}
 .fl-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-2);margin-top:9px}
 .fl-chip .ava{width:18px;height:18px;font-size:8px}
 .k-more{text-align:center;font-size:12px;color:var(--ink-3);padding:6px 0 2px;cursor:pointer}
+.k-more:hover{color:var(--ink)}
 .osum{font-size:12.5px;color:var(--ink-2);margin:-6px 0 16px;letter-spacing:.02em}
 .osum b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .kempty{font-size:12px;color:var(--ink-3);padding:14px 2px;text-align:center;border:1px dashed var(--hair-2);border-radius:10px}
-.k-more:hover{color:var(--ink)}
 
-/* recipes */
+/* recipes / vitrina cards */
 .rgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .rcard{background:var(--card);border:1px solid var(--hair);border-radius:12px;overflow:hidden;cursor:pointer;transition:transform .15s,box-shadow .15s}
-.rcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(27,26,21,.08)}
+.rcard:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(26,26,24,.08)}
 .rimg{height:118px;display:grid;place-items:center;position:relative}
 .rimg em{font-family:var(--serif);font-style:italic;font-size:23px;font-weight:500;letter-spacing:.04em;opacity:.5}
 .rimg small{position:absolute;top:10px;right:10px;font-size:10px;background:rgba(255,255,255,.82);border-radius:99px;padding:3px 9px;color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase}
+.rimg .age{position:absolute;top:10px;left:10px;font-size:10px;border-radius:99px;padding:3px 9px;letter-spacing:.04em;font-weight:500}
 .rbody{padding:16px}
 .rbody .t{font-size:13.5px;font-weight:500;line-height:1.4;min-height:37px}
 .rbody .price{font-family:var(--serif);font-size:19px;margin-top:8px;font-weight:600;letter-spacing:.01em}
@@ -151,6 +176,10 @@ tbody tr:hover{background:#F7F7F6}
 .marg .ml b{font-weight:500}
 .marg .mb{height:3px;border-radius:99px;background:var(--panel);overflow:hidden}
 .marg .mb i{display:block;height:100%;border-radius:99px;background:var(--green)}
+.vrow{display:flex;justify-content:space-between;font-size:11.5px;color:var(--ink-2);margin-top:10px;padding-top:10px;border-top:1px solid #F2F2F0}
+.vrow b{font-weight:600;color:var(--ink)}
+.vact{margin-top:11px;display:flex;gap:7px}
+.vact .btn{font-size:11px;padding:6px 12px}
 
 /* channels */
 .cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
@@ -185,9 +214,9 @@ tbody tr:hover{background:#F7F7F6}
 .pl-box.net .l{color:#B9B6A8}
 
 /* drawer & toast */
-.scrim{position:fixed;inset:0;background:rgba(27,26,21,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
+.scrim{position:fixed;inset:0;background:rgba(26,26,24,.35);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}
 .scrim.on{opacity:1;pointer-events:auto}
-.drawer{position:fixed;top:0;right:-480px;width:450px;max-width:92vw;height:100vh;background:var(--card);z-index:50;transition:right .28s cubic-bezier(.3,.8,.3,1);box-shadow:-12px 0 40px rgba(27,26,21,.12);display:flex;flex-direction:column}
+.drawer{position:fixed;top:0;right:-480px;width:450px;max-width:92vw;height:100vh;background:var(--card);z-index:50;transition:right .28s cubic-bezier(.3,.8,.3,1);box-shadow:-12px 0 40px rgba(26,26,24,.12);display:flex;flex-direction:column}
 .drawer.on{right:0}
 .dhead{padding:22px 26px;border-bottom:1px solid var(--hair);display:flex;align-items:center;gap:10px}
 .dhead h3{font-family:var(--serif);font-size:20px;font-weight:600;flex:1;line-height:1.2}
@@ -204,8 +233,9 @@ tbody tr:hover{background:#F7F7F6}
 #toast b{color:#fff;font-weight:600}
 
 .note{font-size:11.5px;color:var(--ink-3);margin-top:20px;line-height:1.6}
+.note b{color:var(--ink-2);font-weight:600}
 .mt{margin-top:16px}
-@media(max-width:1100px){.kpi-row,.sgrid{grid-template-columns:repeat(2,1fr)}.kanban,.rgrid,.cgrid{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+@media(max-width:1100px){.kpi-row,.sgrid{grid-template-columns:repeat(2,1fr)}.kanban,.rgrid,.cgrid,.vgrid{grid-template-columns:repeat(2,1fr)}.grid-2,.vgrid{grid-template-columns:1fr}}
 @media(max-width:760px){aside{display:none}.kanban,.rgrid,.cgrid{grid-template-columns:1fr}.pl-flow{flex-direction:column}.pl-op{padding:8px 0}}
 </style>
 </head>
@@ -213,17 +243,19 @@ tbody tr:hover{background:#F7F7F6}
 
 <aside>
   <div class="brand">
-    <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M17 3l12 7v14l-12 7-12-7V10l12-7z" stroke="#9C7A3C" stroke-width="1.3"/><path d="M17 10.5l6 3.5v7l-6 3.5-6-3.5v-7l6-3.5z" stroke="#1B1A15" stroke-width="1.1"/></svg>
-    <div><b>РОЙ</b><small>цветочная ERP</small></div>
+    <svg width="34" height="34" viewBox="0 0 34 34" fill="none"><path d="M17 3l12 7v14l-12 7-12-7V10l12-7z" stroke="#9C7A3C" stroke-width="1.3"/><path d="M17 10.5l6 3.5v7l-6 3.5-6-3.5v-7l6-3.5z" stroke="#1A1A18" stroke-width="1.1"/></svg>
+    <div><b>РОЙ</b><small>цветочная учётка</small></div>
   </div>
   <nav>
-    <div class="nav-cap">Обзор</div>
+    <div class="nav-cap">Вердикт</div>
     <button class="nav-item on" data-nav="pulse"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>Пульс</button>
+    <button class="nav-item" data-nav="dozor"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>Дозор<span class="n-dot"></span></button>
     <div class="nav-cap">Продажи</div>
     <button class="nav-item" data-nav="orders" id="nav-orders"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M8 2v4M16 2v4M3 9h18"/></svg>Заказы<span class="n-badge">11</span></button>
     <button class="nav-item" data-nav="clients"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5M16 4.5a3.5 3.5 0 010 7M18.5 14.8c2 .8 3 2.3 3.5 5.2"/></svg>Клиенты</button>
     <div class="nav-cap">Производство</div>
     <button class="nav-item" data-nav="recipes"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3c1.5 2.5 4.5 3 6.5 2-.3 2.3-2 4.5-4.5 5M12 3C10.5 5.5 7.5 6 5.5 5c.3 2.3 2 4.5 4.5 5M12 3v7m0 0c-3 1-4.5 4-4 8h8c.5-4-1-7-4-8z"/></svg>Рецепты</button>
+    <button class="nav-item" data-nav="vitrina"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 9h16M4 9l1.5-4.5A1 1 0 016.4 4h11.2a1 1 0 01.95.68L20 9M4 9v10a1 1 0 001 1h14a1 1 0 001-1V9M9 13h6"/></svg>Витрина<span class="n-badge">3</span></button>
     <button class="nav-item" data-nav="stock"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8l9-5 9 5v8l-9 5-9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>Склад<span class="n-badge">2</span></button>
     <div class="nav-cap">Развитие</div>
     <button class="nav-item" data-nav="channels"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 10.8l9.4-3.6M7.3 13.2l9.4 3.6"/></svg>Каналы</button>
@@ -253,11 +285,26 @@ tbody tr:hover{background:#F7F7F6}
 
   <!-- ================= ПУЛЬС ================= -->
   <section class="page on" id="pg-pulse">
-    <div class="alert a-wine">
-      <div><b>Инвентаризация не проводилась 34 дня</b>Расчётные остатки могли разойтись с фактом — списания за период уже 14,8%.</div>
-      <span class="act" onclick="go('stock')">Запланировать</span>
+    <div class="vgrid">
+      <div class="verdict">
+        <div class="tag"><span class="led"></span>Вердикт · сеть в норме</div>
+        <div class="big">Бизнес в зелёной зоне</div>
+        <div class="exp">Выручка за период <b>1 733 358 ₽</b> — это на <b>+47%</b> выше точки безубыточности сети (<b>1 180 000 ₽</b>). Прогноз до конца месяца <b>2 980 000 ₽</b>, запас прочности <b>2,5×</b>.</div>
+        <div class="vbar">
+          <div class="fill" style="width:68%"></div>
+          <div class="tbu" style="left:45%"></div>
+          <div class="lbl a">факт 1,73 млн</div>
+          <div class="lbl b" style="left:45%">ТБУ 1,18 млн</div>
+        </div>
+      </div>
+      <div class="cover">
+        <div class="h">Покрытие списаний надбавками</div>
+        <div class="pct">57%</div>
+        <div class="ring"><i style="width:57%"></i></div>
+        <div class="note">Надбавками вернули <b>72 300 ₽</b> из <b>127 106 ₽</b> списаний. Чтобы выйти в ноль — ещё <b>~110 букетов</b> с надбавкой 500 ₽.</div>
+      </div>
     </div>
-    <div class="kpi-row" style="margin-top:16px">
+    <div class="kpi-row">
       <div class="kpi"><div class="l">Выручка</div><div class="v">1 733 358 ₽</div><div class="d down">−51,6% · сезонный спад</div></div>
       <div class="kpi"><div class="l">Заказы</div><div class="v">633</div><div class="d down">−45,2% к июню</div></div>
       <div class="kpi"><div class="l">Средний чек</div><div class="v">2 738 ₽</div><div class="d down">−11,6%</div></div>
@@ -266,7 +313,7 @@ tbody tr:hover{background:#F7F7F6}
     <div class="grid-2">
       <div class="card">
         <h3>Выручка по дням<span class="hint">июль 2026</span></h3>
-        <svg class="spark" viewBox="0 0 560 150" preserveAspectRatio="none">
+        <svg class="spark" viewBox="0 0 560 150" preserveAspectRatio="none" style="width:100%;height:150px;margin-top:12px">
           <defs><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9C7A3C" stop-opacity=".16"/><stop offset="1" stop-color="#9C7A3C" stop-opacity="0"/></linearGradient></defs>
           <path d="M0 60 L37 88 74 52 111 70 148 62 185 68 222 65 259 10 296 55 333 42 370 78 407 90 444 48 481 95 518 82 560 120 560 150 0 150 Z" fill="url(#gr)"/>
           <path d="M0 60 L37 88 74 52 111 70 148 62 185 68 222 65 259 10 296 55 333 42 370 78 407 90 444 48 481 95 518 82 560 120" fill="none" stroke="#9C7A3C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
@@ -275,23 +322,26 @@ tbody tr:hover{background:#F7F7F6}
       </div>
       <div class="card">
         <h3>Каналы продаж<span class="hint">доля выручки</span></h3>
-        <div class="chan-mini">
-          <div class="row"><span class="nm">Терминал</span><div class="bar"><i style="width:93%;background:#1B1A15"></i></div><span class="pc">1 617 409 ₽</span></div>
-          <div class="row"><span class="nm">Сайт</span><div class="bar"><i style="width:11%;background:#2E5240"></i></div><span class="pc">51 351 ₽</span></div>
-          <div class="row"><span class="nm">Flowwow</span><div class="bar"><i style="width:9%;background:#8E3B2F"></i></div><span class="pc">40 894 ₽</span></div>
-          <div class="row"><span class="nm">WhatsApp</span><div class="bar"><i style="width:4%;background:#9C7A3C"></i></div><span class="pc">14 730 ₽</span></div>
-          <div class="row"><span class="nm">Telegram</span><div class="bar"><i style="width:3%;background:#98958B"></i></div><span class="pc">8 975 ₽</span></div>
+        <div style="display:flex;flex-direction:column;gap:10px;margin-top:14px">
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px"><span style="width:74px;color:var(--ink-2)">Терминал</span><div style="flex:1;height:4px;border-radius:99px;background:var(--panel);overflow:hidden"><i style="display:block;height:100%;width:93%;background:#1A1A18"></i></div><span style="width:80px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">1 617 409 ₽</span></div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px"><span style="width:74px;color:var(--ink-2)">Сайт</span><div style="flex:1;height:4px;border-radius:99px;background:var(--panel);overflow:hidden"><i style="display:block;height:100%;width:11%;background:#2E5240"></i></div><span style="width:80px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">51 351 ₽</span></div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px"><span style="width:74px;color:var(--ink-2)">Flowwow</span><div style="flex:1;height:4px;border-radius:99px;background:var(--panel);overflow:hidden"><i style="display:block;height:100%;width:9%;background:#8E3B2F"></i></div><span style="width:80px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">40 894 ₽</span></div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px"><span style="width:74px;color:var(--ink-2)">WhatsApp</span><div style="flex:1;height:4px;border-radius:99px;background:var(--panel);overflow:hidden"><i style="display:block;height:100%;width:4%;background:#9C7A3C"></i></div><span style="width:80px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">14 730 ₽</span></div>
+          <div style="display:flex;align-items:center;gap:10px;font-size:12.5px"><span style="width:74px;color:var(--ink-2)">Telegram</span><div style="flex:1;height:4px;border-radius:99px;background:var(--panel);overflow:hidden"><i style="display:block;height:100%;width:3%;background:#96968F"></i></div><span style="width:80px;text-align:right;font-size:12px;font-variant-numeric:tabular-nums">8 975 ₽</span></div>
         </div>
         <div class="alert a-bronze mt" style="margin-bottom:0"><div><b>Терминал даёт 93% выручки</b>Онлайн-каналы недогружены — после переезда сайта цель по сайту 15%.</div></div>
       </div>
     </div>
     <div class="grid-2">
       <div class="card">
-        <h3>Требует внимания<span class="hint">сегодня</span></h3>
+        <h3>Дозор — сторожа<span class="hint" style="display:flex;align-items:center;gap:6px">эскалация в <span style="color:var(--blue)">Telegram</span></span></h3>
         <div class="mt">
-          <div class="alert a-bronze"><div><b>3 заказа на завтра без флориста</b>№ 41982, 41985, 41987 — назначьте сборку.</div><span class="act" onclick="go('orders')">К заказам</span></div>
-          <div class="alert a-bronze" style="margin-bottom:0"><div><b>2 позиции ниже минимума</b>Пион Одилия (8 шт), роза Кенделайт (0 шт) — пора в закупку.</div><span class="act" onclick="go('stock')">На склад</span></div>
+          <div class="dz"><span class="sev s-red"></span><div class="tx"><b>Списания «Порча» выше нормы</b><span> — 14,8% при норме 8%, тянет роза Кенделайт</span></div><span class="tg">→ Telegram</span></div>
+          <div class="dz"><span class="sev s-amber"></span><div class="tx"><b>Инвентаризация не проводилась 34 дня</b><span> — остаткам доверять с оговоркой</span></div><span class="tg">→ Telegram</span></div>
+          <div class="dz"><span class="sev s-amber"></span><div class="tx"><b>Букет № 41948 стоит 6 дней</b><span> — правило 4 дней, пора разобрать</span></div><span class="tg">→ Telegram</span></div>
+          <div class="dz"><span class="sev s-yellow"></span><div class="tx"><b>Смена Орехово: расхождение кассы −340 ₽</b><span> — вчера при закрытии</span></div><span class="tg">→ Telegram</span></div>
         </div>
+        <div style="text-align:right;margin-top:8px"><span class="k-more" style="display:inline;cursor:pointer" onclick="go('dozor')">все сторожа →</span></div>
       </div>
       <div class="card">
         <h3>Топ флористов<span class="hint">продажи за период</span></h3>
@@ -304,6 +354,25 @@ tbody tr:hover{background:#F7F7F6}
         </tbody></table>
       </div>
     </div>
+    <div class="note"><b>Чем это лучше учётных систем:</b> они регистрируют прошлое, «Рой» выносит вердикт — в норме ли бизнес относительно вашей точки безубыточности, с предупреждением заранее. Данные в демо иллюстративные.</div>
+  </section>
+
+  <!-- ================= ДОЗОР ================= -->
+  <section class="page" id="pg-dozor">
+    <div class="alert a-bronze"><div><b>Дозор — это сторожа, которые не дают врать самому себе</b>Система знает, как должно быть, и сама поднимает тревогу: остаток в минус, списание не бьётся с приходом, рецепт из отсутствующего, незакрытая смена, старый букет. Критичное эскалируется в Telegram владельцу.</div></div>
+    <div class="card mt">
+      <h3>Активные сигналы<span class="hint">4 требуют действия</span></h3>
+      <div class="mt">
+        <div class="dz"><span class="sev s-red"></span><div class="tx"><b>Списания «Порча» выше нормы — 14,8%</b><span> · норма для группы «розы» 8%. Основной вклад: французская роза Кенделайт. Причина по конституции — только «Порча», честный расчёт.</span></div><span class="tg">эскалировано</span></div>
+        <div class="dz"><span class="sev s-red"></span><div class="tx"><b>Роза Кенделайт — остаток 0 при заказах на неё</b><span> · собираемость упала до нуля, витрина скроет позицию автоматически.</span></div><span class="tg">эскалировано</span></div>
+        <div class="dz"><span class="sev s-amber"></span><div class="tx"><b>Инвентаризация не проводилась 34 дня</b><span> · рекомендуемый ритм — раз в 2 недели.</span></div><span class="tg">→ Telegram</span></div>
+        <div class="dz"><span class="sev s-amber"></span><div class="tx"><b>Букет № 41948 стоит 6 дней</b><span> · правило 4 дней: разобрать и пересобрать либо уценить.</span></div><span class="tg">→ Telegram</span></div>
+        <div class="dz"><span class="sev s-amber"></span><div class="tx"><b>Пион Одилия ниже минимума — 8 шт при 20</b><span> · умные закупки предлагают заявку поставщику.</span></div><span class="tg">→ Telegram</span></div>
+        <div class="dz"><span class="sev s-yellow"></span><div class="tx"><b>Смена Орехово закрыта с расхождением −340 ₽</b><span> · ожидалось 84 200 ₽, факт 83 860 ₽.</span></div><span class="tg">лог</span></div>
+        <div class="dz"><span class="sev s-yellow"></span><div class="tx"><b>Скидка 32% в заказе № 41960</b><span> · выше порога 25%, зафиксирована с автором.</span></div><span class="tg">лог</span></div>
+      </div>
+    </div>
+    <div class="note"><b>Правила сторожей — из конституции учётки (~40 требований, нажитых за 1,5 года):</b> остаток не минусится молча · списание ≤ остатка · каждое движение имеет документ · причина списания обязательна · смена сверяется · скидка выше порога типизируется. Ни один тихий отказ не проходит незамеченным.</div>
   </section>
 
   <!-- ================= ЗАКАЗЫ ================= -->
@@ -345,40 +414,54 @@ tbody tr:hover{background:#F7F7F6}
         <div class="k-more" onclick="toast('Полный список — в рабочей версии')">ещё 33 →</div>
       </div>
     </div>
-    <div class="note">Улучшения против Посифлоры: канбан по статусам вместо плоской таблицы · заказы видны сразу, без «применить фильтр» · фильтр по каналам пересчитывает счётчики и суммы · заказ без флориста подсвечен.</div>
+    <div class="note"><b>Один остаток на все каналы:</b> зал, сайт, Flowwow, агрегаторы видят одни и те же цветы — один букет нельзя продать дважды. Заказ с любого канала приходит в общий канбан программно, без ручного переноса.</div>
   </section>
 
-  <!-- ================= СКЛАД ================= -->
-  <section class="page" id="pg-stock">
-    <div class="alert a-wine"><div><b>Инвентаризаций за период: 0</b>Последняя ревизия — 12 июня. При 14,8% списаний расчётные остатки ненадёжны. Рекомендуемый ритм — раз в 2 недели.</div><span class="act" onclick="toast('Мастер инвентаризации — в рабочей версии')">Начать ревизию</span></div>
+  <!-- ================= ВИТРИНА ================= -->
+  <section class="page" id="pg-vitrina">
+    <div class="alert a-bronze"><div><b>Витрина — авторские собранные букеты, физически стоят в зале</b>У каждого свой инвентарный номер, фото, цена и авторская надбавка. Счётчик возраста + правило 4 дней: не продался — уценить или разобрать-пересобрать (стебли возвращаются в остаток).</div><span class="act" onclick="toast('Мастер разбора-пересборки — в рабочей версии')">Разобрать старые</span></div>
     <div class="kpi-row" style="margin-top:16px">
-      <div class="kpi"><div class="l">Остатки в рознице</div><div class="v">3 486 095 ₽</div><div class="d flat">1 153 позиции</div></div>
-      <div class="kpi"><div class="l">Себестоимость</div><div class="v">998 226 ₽</div><div class="d flat">цветы 290 т₽ · прочее 708 т₽</div></div>
-      <div class="kpi"><div class="l">Списания</div><div class="v">127 106 ₽</div><div class="d down">14,8% — выше нормы 8%</div></div>
-      <div class="kpi"><div class="l">Приходных накладных</div><div class="v">18</div><div class="d flat">закупок на 596 864 ₽</div></div>
+      <div class="kpi"><div class="l">Букетов на витрине</div><div class="v">25</div><div class="d flat">Автозаводская · 748 стеблей</div></div>
+      <div class="kpi"><div class="l">Сумма витрины</div><div class="v">117 701 ₽</div><div class="d flat">в розничных ценах</div></div>
+      <div class="kpi"><div class="l">Средний возраст</div><div class="v">2,4 дн</div><div class="d flat">правило: 4 дня</div></div>
+      <div class="kpi"><div class="l">Старше правила</div><div class="v">3</div><div class="d down">пора разобрать или уценить</div></div>
     </div>
-    <div class="card mt">
-      <h3>Остатки — цветы
-        <span class="hint" style="display:flex;gap:8px;align-items:center">
-          <input id="stock-q" placeholder="Фильтр по названию…" style="font-family:var(--sans);font-size:12px;border:1px solid var(--hair-2);border-radius:99px;padding:7px 14px;background:transparent;color:var(--ink);width:180px;outline:none" oninput="filterStock(this.value)">
-          <button class="btn btn-green" style="font-size:11.5px;padding:7px 14px" onclick="toast('Приёмка накладной (с AI-распознаванием) — в рабочей версии')">+ Приёмка</button>
-          <button class="btn btn-ghost" style="font-size:11.5px;padding:7px 14px" onclick="toast('Списание — в рабочей версии')">Списание</button>
-        </span>
-      </h3>
-      <table class="mt" id="stock-tbl"><thead><tr><th>Позиция</th><th class="num">Остаток</th><th class="num">Минимум</th><th class="num">Свежесть</th><th class="num">Себест./шт</th><th style="text-align:right">Статус</th></tr></thead>
-      <tbody>
-        <tr><td>Ранункулюс белый</td><td class="num">42 шт</td><td class="num">30</td><td class="num">2 дн</td><td class="num">310 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
-        <tr><td>Пион Сара Бернар</td><td class="num">26 шт</td><td class="num">20</td><td class="num">4 дн</td><td class="num">245 ₽</td><td class="num"><span class="pill p-bronze">свежесть 4/6 дн</span></td></tr>
-        <tr><td>Пион Одилия</td><td class="num">8 шт</td><td class="num">20</td><td class="num">3 дн</td><td class="num">238 ₽</td><td class="num"><span class="pill p-wine">ниже минимума</span></td></tr>
-        <tr><td>Французская роза Кенделайт</td><td class="num">0 шт</td><td class="num">25</td><td class="num">—</td><td class="num">198 ₽</td><td class="num"><span class="pill p-wine">нет в наличии</span></td></tr>
-        <tr><td>Французская роза Пинк Мондиаль</td><td class="num">54 шт</td><td class="num">25</td><td class="num">1 дн</td><td class="num">205 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
-        <tr><td>Тюльпан красный</td><td class="num">120 шт</td><td class="num">50</td><td class="num">2 дн</td><td class="num">78 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
-        <tr><td>Лизиантус белый</td><td class="num">31 шт</td><td class="num">15</td><td class="num">5 дн</td><td class="num">142 ₽</td><td class="num"><span class="pill p-bronze">свежесть 5/7 дн</span></td></tr>
-        <tr><td>Гортензия голубая</td><td class="num">17 шт</td><td class="num">10</td><td class="num">2 дн</td><td class="num">390 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
-        <tr><td>Хризантема кустовая</td><td class="num">64 шт</td><td class="num">30</td><td class="num">3 дн</td><td class="num">96 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
-      </tbody></table>
+    <div class="rgrid mt">
+      <div class="rcard" onclick="openBouquet('41981','Авторский букет №41981','5 300 ₽','1 день','520 ₽','ранункулюс, пион, пистация')">
+        <div class="rimg" style="background:#EFEFEC"><em style="color:#75756D">№41981</em><span class="age" style="background:var(--green-soft);color:var(--green)">1 день</span></div>
+        <div class="rbody"><div class="t">Авторский букет · пион + ранункулюс</div><div class="price">5 300 ₽</div>
+        <div class="vrow"><span>надбавка <b>520 ₽</b></span><span class="pill p-green">свежий</span></div></div>
+      </div>
+      <div class="rcard" onclick="openBouquet('41970','Композиция в коробке №41970','3 370 ₽','3 дня','480 ₽','гербера, роза, хризантема')">
+        <div class="rimg" style="background:#F1F1EA"><em style="color:#7E7E64">№41970</em><span class="age" style="background:var(--bronze-soft);color:#6E5526">3 дня</span></div>
+        <div class="rbody"><div class="t">Композиция в коробке · микс</div><div class="price">3 370 ₽</div>
+        <div class="vrow"><span>надбавка <b>480 ₽</b></span><span class="pill p-bronze">следить</span></div></div>
+      </div>
+      <div class="rcard" onclick="openBouquet('41965','Букет №41965','3 270 ₽','4 дня','500 ₽','тюльпан, эвкалипт')">
+        <div class="rimg" style="background:#F3E7E2"><em style="color:#96604F">№41965</em><span class="age" style="background:var(--amber-soft);color:var(--amber)">4 дня · правило</span></div>
+        <div class="rbody"><div class="t">Сборный букет · тюльпан + зелень</div><div class="price">3 270 ₽</div>
+        <div class="vrow"><span>надбавка <b>500 ₽</b></span><span class="pill p-amber">уценить</span></div>
+        <div class="vact"><button class="btn btn-ghost" onclick="event.stopPropagation();toast('Уценка −20% — в рабочей версии')">Уценить</button><button class="btn btn-green" onclick="event.stopPropagation();toast('Разбор-пересборка — в рабочей версии')">Разобрать</button></div></div>
+      </div>
+      <div class="rcard" onclick="openBouquet('41952','Корзина №41952','4 990 ₽','5 дней','560 ₽','роза Хермоса, лизиантус')">
+        <div class="rimg" style="background:#F2E8EA"><em style="color:#8F5A68">№41952</em><span class="age" style="background:var(--wine-soft);color:var(--wine)">5 дней</span></div>
+        <div class="rbody"><div class="t">Корзина «Хермоса» · роза + лизиантус</div><div class="price">4 990 ₽</div>
+        <div class="vrow"><span>надбавка <b>560 ₽</b></span><span class="pill p-wine">разобрать</span></div>
+        <div class="vact"><button class="btn btn-ghost" onclick="event.stopPropagation();toast('Уценка −30% — в рабочей версии')">Уценить</button><button class="btn btn-green" onclick="event.stopPropagation();toast('Разбор-пересборка — в рабочей версии')">Разобрать</button></div></div>
+      </div>
+      <div class="rcard" onclick="openBouquet('41948','Букет №41948','6 480 ₽','6 дней','600 ₽','гортензия, роза, пион')">
+        <div class="rimg" style="background:#F2E8EA"><em style="color:#8F5A68">№41948</em><span class="age" style="background:var(--wine-soft);color:var(--wine)">6 дней</span></div>
+        <div class="rbody"><div class="t">Букет «Премиум» · гортензия + пион</div><div class="price">6 480 ₽</div>
+        <div class="vrow"><span>надбавка <b>600 ₽</b></span><span class="pill p-wine">разобрать срочно</span></div>
+        <div class="vact"><button class="btn btn-ghost" onclick="event.stopPropagation();toast('Уценка −40% — в рабочей версии')">Уценить</button><button class="btn btn-green" onclick="event.stopPropagation();toast('Разбор-пересборка — в рабочей версии')">Разобрать</button></div></div>
+      </div>
+      <div class="rcard" onclick="openBouquet('41988','Монобукет №41988','2 990 ₽','1 день','420 ₽','хризантема кустовая')">
+        <div class="rimg" style="background:#EFEFEC"><em style="color:#75756D">№41988</em><span class="age" style="background:var(--green-soft);color:var(--green)">1 день</span></div>
+        <div class="rbody"><div class="t">Монобукет · хризантема кустовая</div><div class="price">2 990 ₽</div>
+        <div class="vrow"><span>надбавка <b>420 ₽</b></span><span class="pill p-green">свежий</span></div></div>
+      </div>
     </div>
-    <div class="note">Улучшения против Посифлоры: минимальные остатки и автоалерты · трекинг свежести по партиям · напоминание об инвентаризации · заявка поставщику из дефицита в один клик.</div>
+    <div class="note"><b>Двойственность букета:</b> рецепт — букета ещё нет, собираем под заказ; витрина — букет физически стоит, стареет и требует решения. Обе сущности обязательны — это и есть цветочная специфика, которой нет в универсальных учётках.</div>
   </section>
 
   <!-- ================= РЕЦЕПТЫ ================= -->
@@ -420,7 +503,40 @@ tbody tr:hover{background:#F7F7F6}
         <div class="marg"><div class="ml"><span>себестоимость 3 890 ₽</span><b style="color:var(--green)">маржа 46%</b></div><div class="mb"><i style="width:46%"></i></div></div></div>
       </div>
     </div>
-    <div class="note">Улучшения против Посифлоры: себестоимость и маржа прямо на карточке (в Посифлоре — только цена состава) · пересчёт маржи при росте закупочных цен · рецепты с маржой ниже цели подсвечены.</div>
+    <div class="note"><b>Рецепт с версиями:</b> менять состав можно, история сохраняется — прошлые продажи остаются на своей версии рецепта. Себестоимость и маржа на карточке, собираемость из остатков считает сервер. Один вариант-размер (15/25/51) — одна карточка, не три.</div>
+  </section>
+
+  <!-- ================= СКЛАД ================= -->
+  <section class="page" id="pg-stock">
+    <div class="alert a-wine"><div><b>Инвентаризаций за период: 0</b>Последняя ревизия — 12 июня. При 14,8% списаний расчётные остатки ненадёжны. Честный FIFO: сумма партий обязана совпадать с остатком — расхождение считается ошибкой системы.</div><span class="act" onclick="toast('Мастер инвентаризации — в рабочей версии')">Начать ревизию</span></div>
+    <div class="kpi-row" style="margin-top:16px">
+      <div class="kpi"><div class="l">Остатки в рознице</div><div class="v">3 486 095 ₽</div><div class="d flat">1 153 позиции</div></div>
+      <div class="kpi"><div class="l">Себестоимость</div><div class="v">998 226 ₽</div><div class="d flat">цветы 290 т₽ · прочее 708 т₽</div></div>
+      <div class="kpi"><div class="l">Списания</div><div class="v">127 106 ₽</div><div class="d down">14,8% — выше нормы 8%</div></div>
+      <div class="kpi"><div class="l">Приходных накладных</div><div class="v">18</div><div class="d flat">закупок на 596 864 ₽</div></div>
+    </div>
+    <div class="card mt">
+      <h3>Остатки — цветы
+        <span class="hint" style="display:flex;gap:8px;align-items:center">
+          <input id="stock-q" placeholder="Фильтр по названию…" style="font-family:var(--sans);font-size:12px;border:1px solid var(--hair-2);border-radius:99px;padding:7px 14px;background:transparent;color:var(--ink);width:180px;outline:none" oninput="filterStock(this.value)">
+          <button class="btn btn-green" style="font-size:11.5px;padding:7px 14px" onclick="toast('Приёмка накладной (с AI-распознаванием) — в рабочей версии')">+ Приёмка</button>
+          <button class="btn btn-ghost" style="font-size:11.5px;padding:7px 14px" onclick="toast('Списание — в рабочей версии')">Списание</button>
+        </span>
+      </h3>
+      <table class="mt" id="stock-tbl"><thead><tr><th>Позиция</th><th class="num">Остаток</th><th class="num">Минимум</th><th class="num">Свежесть</th><th class="num">Себест./шт</th><th style="text-align:right">Статус</th></tr></thead>
+      <tbody>
+        <tr><td>Ранункулюс белый</td><td class="num">42 шт</td><td class="num">30</td><td class="num">2 дн</td><td class="num">310 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
+        <tr><td>Пион Сара Бернар</td><td class="num">26 шт</td><td class="num">20</td><td class="num">4 дн</td><td class="num">245 ₽</td><td class="num"><span class="pill p-bronze">свежесть 4/6 дн</span></td></tr>
+        <tr><td>Пион Одилия</td><td class="num">8 шт</td><td class="num">20</td><td class="num">3 дн</td><td class="num">238 ₽</td><td class="num"><span class="pill p-wine">ниже минимума</span></td></tr>
+        <tr><td>Французская роза Кенделайт</td><td class="num">0 шт</td><td class="num">25</td><td class="num">—</td><td class="num">198 ₽</td><td class="num"><span class="pill p-wine">нет в наличии</span></td></tr>
+        <tr><td>Французская роза Пинк Мондиаль</td><td class="num">54 шт</td><td class="num">25</td><td class="num">1 дн</td><td class="num">205 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
+        <tr><td>Тюльпан красный</td><td class="num">120 шт</td><td class="num">50</td><td class="num">2 дн</td><td class="num">78 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
+        <tr><td>Лизиантус белый</td><td class="num">31 шт</td><td class="num">15</td><td class="num">5 дн</td><td class="num">142 ₽</td><td class="num"><span class="pill p-bronze">свежесть 5/7 дн</span></td></tr>
+        <tr><td>Гортензия голубая</td><td class="num">17 шт</td><td class="num">10</td><td class="num">2 дн</td><td class="num">390 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
+        <tr><td>Хризантема кустовая</td><td class="num">64 шт</td><td class="num">30</td><td class="num">3 дн</td><td class="num">96 ₽</td><td class="num"><span class="pill p-green">в норме</span></td></tr>
+      </tbody></table>
+    </div>
+    <div class="note"><b>Умные закупки:</b> темп продаж ÷ дни наличия подсказывают, что и сколько заказать; срок жизни цветка — атрибут номенклатуры, поэтому прогноз порчи считается заранее. Заявка поставщику из дефицита — в один клик.</div>
   </section>
 
   <!-- ================= КАНАЛЫ ================= -->
@@ -435,8 +551,8 @@ tbody tr:hover{background:#F7F7F6}
         <ul><li>Заказов сегодня<b>3 · 12 300 ₽</b></li><li>Позиций опубликовано<b>48</b></li><li>Остатки → автоскрытие<b>вкл</b></li><li>Статусы заказов<b>двусторонние</b></li></ul>
       </div>
       <div class="ccard">
-        <div class="top"><div class="logo" style="color:#6E5526">Пф</div><div><div class="t">Посифлора</div><div class="s">переходный период · POS</div></div><div class="st" style="color:#6E5526"><span class="dot" style="background:var(--bronze)"></span>поллинг</div></div>
-        <ul><li>Опрос API<b>каждые 5 мин</b></li><li>Последний revision<b>18 344</b></li><li>Продажи POS → списания ERP<b>вкл</b></li><li>План<b>замещение к Фазе 3</b></li></ul>
+        <div class="top"><div class="logo" style="color:#6E5526">Пф</div><div><div class="t">Посифлора</div><div class="s">теневой донор · сверка</div></div><div class="st" style="color:#6E5526"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:var(--bronze)"></span>сверка</div></div>
+        <ul><li>Приёмник данных<b>каждые 5 мин</b></li><li>Сверено строк сегодня<b>1 244 / 1 244</b></li><li>Расхождений<b>0</b></li><li>План<b>замещение после сезона</b></li></ul>
       </div>
       <div class="ccard">
         <div class="top"><div class="logo" style="color:var(--wine)">Я</div><div><div class="t">Яндекс</div><div class="s">Карты · Бизнес · Метрика</div></div><div class="st" style="color:var(--green)"><span class="pulse"></span>онлайн</div></div>
@@ -444,7 +560,7 @@ tbody tr:hover{background:#F7F7F6}
       </div>
       <div class="ccard">
         <div class="top"><div class="logo" style="color:var(--blue)">2Г</div><div><div class="t">2ГИС + ВКонтакте</div><div class="s">карточки товаров</div></div><div class="st" style="color:var(--green)"><span class="pulse"></span>онлайн</div></div>
-        <ul><li>Выгрузка карточек<b>ежедневно 06:00</b></li><li>Последняя<b>сегодня, ок</b></li></ul>
+        <ul><li>Выгрузка карточек<b>ежедневно 06:00</b></li><li>Агент отзывов<b>2ГИС + Яндекс · авто</b></li><li>Последняя<b>сегодня, ок</b></li></ul>
       </div>
       <div class="ccard">
         <div class="top"><div class="logo" style="color:var(--ink-2)">TG</div><div><div class="t">Roy мини-апка</div><div class="s">Telegram · white-label</div></div><div class="st" style="color:var(--green)"><span class="pulse"></span>онлайн</div></div>
@@ -452,17 +568,17 @@ tbody tr:hover{background:#F7F7F6}
       </div>
     </div>
     <div class="card mt">
-      <h3>Журнал синхронизаций<span class="hint">последние события</span></h3>
+      <h3>Журнал событий<span class="hint">модуль «Связь» · вебхуки</span></h3>
       <table class="mt"><thead><tr><th>Время</th><th>Канал</th><th>Событие</th><th style="text-align:right">Статус</th></tr></thead>
       <tbody>
-        <tr><td>19:24</td><td>Сайт</td><td>Заказ № 41982 принят → создан в ERP</td><td class="num"><span class="pill p-green">ок</span></td></tr>
-        <tr><td>19:20</td><td>Посифлора</td><td>Поллинг: 2 продажи POS → списания состава</td><td class="num"><span class="pill p-green">ок</span></td></tr>
+        <tr><td>19:24</td><td>Сайт</td><td>Заказ № 41982 принят → создан в учётке</td><td class="num"><span class="pill p-green">ок</span></td></tr>
+        <tr><td>19:20</td><td>Посифлора</td><td>Сверка: 1 244 строки, расхождений 0</td><td class="num"><span class="pill p-green">ок</span></td></tr>
         <tr><td>19:05</td><td>Flowwow</td><td>Остатки: скрыта «Роза Кенделайт» (0 шт)</td><td class="num"><span class="pill p-green">ок</span></td></tr>
         <tr><td>18:40</td><td>Сайт</td><td>Каталог: обновлены цены 12 рецептов</td><td class="num"><span class="pill p-green">ок</span></td></tr>
-        <tr><td>06:00</td><td>2ГИС</td><td>Ежедневная выгрузка карточек</td><td class="num"><span class="pill p-green">ок</span></td></tr>
+        <tr><td>18:12</td><td>Дозор</td><td>Событие «возраст букета &gt; 4 дн» → Telegram</td><td class="num"><span class="pill p-green">ок</span></td></tr>
       </tbody></table>
     </div>
-    <div class="note">Улучшения против Посифлоры: все интеграции в одном экране со статусами (вместо Excel-выгрузок по расписанию) · журнал событий вместо «Ошибка загрузки баланса» · автоскрытие позиций на витринах при нуле остатка.</div>
+    <div class="note"><b>Событие вместо опроса:</b> приход, продажа, списание, порог остатка, возраст букета сами шлют вебхук — не нужно поллить. Открытое API с первого дня: вся экосистема живёт поверх него. Посифлора работает донором, пока идёт сверка, потом отключается.</div>
   </section>
 
   <!-- ================= КЛИЕНТЫ ================= -->
@@ -492,7 +608,7 @@ tbody tr:hover{background:#F7F7F6}
         <div class="alert a-bronze mt" style="margin-bottom:0"><div><b>Эффективность бонусов 23,7%</b>Клиенты копят, но не тратят. Рекомендация: сгорание через 90 дней + напоминание за неделю.</div></div>
       </div>
     </div>
-    <div class="note">Улучшения против Посифлоры: сегменты сразу с действием (кампания в один клик) · календарь дат → предложение из истории покупок · 39% заказов с привязанным клиентом — цель 60%.</div>
+    <div class="note"><b>Единая база на все каналы:</b> заказ с зала, сайта или Flowwow привязывается к одному клиенту. 39% заказов сейчас с привязанным клиентом — цель 60%; сегмент запускает кампанию в один клик.</div>
   </section>
 
   <!-- ================= ФИНАНСЫ ================= -->
@@ -508,25 +624,27 @@ tbody tr:hover{background:#F7F7F6}
     </div>
     <div class="grid-2">
       <div class="card">
-        <h3>Расходы за период<span class="hint">по статьям</span></h3>
-        <table class="mt"><thead><tr><th>Статья</th><th class="num">Сумма</th><th class="num">Доля</th></tr></thead>
+        <h3>Списания и надбавки<span class="hint">три рычага против списаний</span></h3>
+        <table class="mt"><thead><tr><th>Показатель</th><th class="num">За период</th></tr></thead>
         <tbody>
-          <tr><td>Аренда (2 точки)</td><td class="num">96 000 ₽</td><td class="num">53%</td></tr>
-          <tr><td>Реклама: Директ + карты</td><td class="num">38 500 ₽</td><td class="num">21%</td></tr>
-          <tr><td>Логистика и курьеры</td><td class="num">27 420 ₽</td><td class="num">15%</td></tr>
-          <tr><td>Хозяйственные</td><td class="num">18 500 ₽</td><td class="num">10%</td></tr>
+          <tr><td>Списано (порча, уценка)</td><td class="num" style="color:var(--wine)">127 106 ₽</td></tr>
+          <tr><td>Собрано надбавками</td><td class="num" style="color:var(--green)">72 300 ₽</td></tr>
+          <tr><td>Покрытие</td><td class="num"><b>57%</b></td></tr>
+          <tr><td>Средняя надбавка / букет</td><td class="num">~500 ₽</td></tr>
+          <tr><td>Чтобы выйти в ноль</td><td class="num">+110 букетов</td></tr>
         </tbody></table>
+        <div class="alert a-bronze mt" style="margin-bottom:0"><div><b>Цепочка вердикта</b>Закупки вовремя + уценки + надбавки → списания вниз → маржа вверх → коэффициент наценки вверх → <b>ТБУ вниз</b>. Каждый рычаг двигает точку безубыточности.</div></div>
       </div>
       <div class="card">
         <h3>Здоровье бизнеса</h3>
         <div class="mt">
-          <div class="alert a-green"><div><b>Маржинальность 72,1%</b>Выше средней по рынку (60–65%) — рецептурное ценообразование работает.</div></div>
-          <div class="alert a-wine"><div><b>Списания 14,8% — минус 127 т₽</b>Каждый шестой стебель в мусор. Норма 8%: план закупок от прогноза спроса + контроль свежести дадут ≈ +60 т₽/мес.</div></div>
-          <div class="alert a-bronze" style="margin-bottom:0"><div><b>Возвраты: 3 шт · 11 788 ₽</b>В пределах нормы, каждый возврат — с причиной в журнале.</div></div>
+          <div class="alert a-green"><div><b>Запас над точкой безубыточности +47%</b>Выручка 1,73 млн против ТБУ 1,18 млн. Каждая точка считается от своей ТБУ.</div></div>
+          <div class="alert a-wine"><div><b>Списания 14,8% — минус 127 т₽</b>Каждый шестой стебель в мусор. Норма 8%: три рычага дадут ≈ +60 т₽/мес и опустят ТБУ.</div></div>
+          <div class="alert a-bronze" style="margin-bottom:0"><div><b>Маржинальность 72,1%</b>Выше рынка (60–65%) — рецептурное ценообразование и надбавки работают.</div></div>
         </div>
       </div>
     </div>
-    <div class="note">Улучшения против Посифлоры: P&L как формула на одном экране · рекомендации из цифр, а не голая статистика · выгрузка в 1С по кнопке (в Посифлоре — «напишите менеджеру в Telegram»). Цифры расходов — иллюстративные.</div>
+    <div class="note"><b>Не отчёт о прошлом, а вердикт:</b> P&L считается от точки безубыточности конкретного магазина — система говорит не «сколько заработали», а «в норме ли это и что сделать». Выгрузка бухгалтеру / в 1С — по кнопке. Цифры расходов иллюстративные.</div>
   </section>
 
   </div>
@@ -541,7 +659,7 @@ tbody tr:hover{background:#F7F7F6}
 <div id="toast"></div>
 
 <script>
-const titles={pulse:['Пульс','все точки · 1–16 июля 2026'],orders:['Заказы','11 активных · канбан по статусам'],stock:['Склад','Автозаводская · 1 153 позиции'],recipes:['Рецепты','24 активных · 6 в архиве'],channels:['Каналы','6 интеграций · все онлайн'],clients:['Клиенты','4 982 в базе · 4 сегмента'],finance:['Финансы','P&L · июль 2026']};
+const titles={pulse:['Пульс','все точки · 1–16 июля 2026'],dozor:['Дозор','сторожа · эскалация в Telegram'],orders:['Заказы','11 активных · канбан по статусам'],vitrina:['Витрина','собранные букеты · правило 4 дней'],stock:['Склад','Автозаводская · 1 153 позиции'],recipes:['Рецепты','24 активных · 6 в архиве'],channels:['Каналы','6 интеграций · Посифлора в сверке'],clients:['Клиенты','4 982 в базе · 4 сегмента'],finance:['Финансы','P&L от точки безубыточности']};
 function go(p){
   document.querySelectorAll('.nav-item[data-nav]').forEach(b=>b.classList.toggle('on',b.dataset.nav===p));
   document.querySelectorAll('.page').forEach(s=>s.classList.remove('on'));
@@ -608,6 +726,7 @@ function openOrder(no,t,ch,pc,when,sum,fl){
    <div class="comp"><span>Исполнение</span><b>${when}</b></div>
    <div class="comp"><span>Флорист</span><b>${fl}</b></div>
    <div class="comp"><span>Оплата</span><b>онлайн · получена</b></div>
+   <div class="comp"><span>Фискализация</span><span class="pill p-green">чек пробит</span></div>
    <div class="sec">Списание со склада</div>
    <div class="comp"><span>Резерв состава</span><span class="pill p-green">зарезервировано</span></div>
    <div style="margin-top:22px;display:flex;gap:8px">
@@ -629,13 +748,33 @@ function openRecipe(){
    <div class="sec">Экономика</div>
    <div class="comp"><span>Цена продажи</span><b>9 730 ₽</b></div>
    <div class="comp"><span>Маржа</span><b style="color:var(--green)">4 516 ₽ · 46%</b></div>
-   <div class="comp"><span>Хватит собрать сейчас</span><b>2 шт (42 ранункулюса)</b></div>
-   <div class="sec">Публикация</div>
+   <div class="comp"><span>Собираемость из остатков</span><b>2 шт (42 ранункулюса)</b></div>
+   <div class="sec">Версия и публикация</div>
+   <div class="comp"><span>Версия рецепта</span><b>v3 · история сохранена</b></div>
    <div class="comp"><span>Сайт mygladiolus.ru</span><span class="pill p-green">на витрине</span></div>
    <div class="comp"><span>Flowwow</span><span class="pill p-green">опубликован</span></div>
    <div style="margin-top:22px;display:flex;gap:8px">
-     <button class="btn btn-ink" onclick="toast('Редактор состава — в рабочей версии')">Редактировать состав</button>
-     <button class="btn btn-ghost" onclick="toast('Дублирование — в рабочей версии')">Дублировать</button>
+     <button class="btn btn-ink" onclick="toast('Редактор состава — в рабочей версии')">Изменить состав</button>
+     <button class="btn btn-ghost" onclick="toast('История версий — в рабочей версии')">История</button>
+   </div>`);
+}
+function openBouquet(no,t,price,age,nadb,sostav){
+  openDrawer(t,
+  `<div class="sec">Витринный букет</div>
+   <div class="comp"><span>Инвентарный номер</span><b>№ ${no}</b></div>
+   <div class="comp"><span>Цена</span><b>${price}</b></div>
+   <div class="comp"><span>Возраст на витрине</span><b>${age}</b></div>
+   <div class="comp"><span>Правило компании</span><b>4 дня</b></div>
+   <div class="sec">Состав</div>
+   <div class="comp"><span>${sostav}</span><b></b></div>
+   <div class="sec">Экономика</div>
+   <div class="comp"><span>Авторская надбавка</span><b style="color:var(--amber)">${nadb}</b></div>
+   <div class="comp"><span>Надбавка перекрывает</span><b>списания по точке</b></div>
+   <div class="sec">Что делать</div>
+   <div class="comp"><span>Разобрать</span><b>стебли → в остаток, упаковка новая</b></div>
+   <div style="margin-top:22px;display:flex;gap:8px">
+     <button class="btn btn-ghost" onclick="toast('Уценка — в рабочей версии')">Уценить</button>
+     <button class="btn btn-green" onclick="toast('Разбор-пересборка — в рабочей версии')">Разобрать и пересобрать</button>
    </div>`);
 }
 function filterStock(q){
